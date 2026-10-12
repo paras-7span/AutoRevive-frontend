@@ -1,3 +1,5 @@
+import { loginUser } from '~/services/userLogin'
+
 export const useAuth = () => {
   const router = useRouter()
   const config = useRuntimeConfig()
@@ -40,19 +42,12 @@ export const useAuth = () => {
     error.value = null
 
     try {
-      const users = await $fetch(API_URL)
-      const matched = users?.find(
-        (u) => u.email?.toLowerCase() === email?.toLowerCase() && u.password === password
-      )
+      const loggedInUser = await loginUser({ email, password })
 
-      if (!matched) {
-        throw new Error('Invalid email or password')
-      }
+      user.value = loggedInUser
+      userCookie.value = loggedInUser
 
-      user.value = matched
-      userCookie.value = matched
-
-      return { success: true, user: matched }
+      return { success: true, user: loggedInUser }
     } catch (err) {
       const message = err?.message || 'Failed to sign in'
       error.value = message
@@ -76,6 +71,8 @@ export const useAuth = () => {
     error,
     signUp,
     signIn,
-    signOut
+    signOut,
+    loginUser
   }
 }
+

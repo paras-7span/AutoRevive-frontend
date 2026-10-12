@@ -4,6 +4,10 @@
     </div>
 </template>
 <script setup>
+definePageMeta({
+  middleware: 'auth'
+})
+
 useSeoMeta({
     title: 'Cars | AutoRevive',
     description: 'Explore a wide range of used cars for sale at AutoRevive. Find the perfect pre-owned vehicle that matches your needs and budget. Browse top brands, compare models, and choose from the best deals on used cars available near you.'

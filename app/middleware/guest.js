@@ -1,8 +1,7 @@
-export default defineNuxtRouteMiddleware((to) => {
+export default defineNuxtRouteMiddleware(() => {
   const { isAuthenticated } = useAuth()
 
   if (isAuthenticated.value) {
-    const redirect = to.query.redirect || '/'
-    return navigateTo(redirect)
+    return navigateTo('/')
   }
 })
